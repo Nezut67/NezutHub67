@@ -1,11 +1,11 @@
---// 🔥 NEZUT HUB FINAL CLEAN VERSION
+3--// 🔥 NEZUT HUB FINAL CLEAN VERSION
 
 -- Anti run twice
 if getgenv().NezutLoaded then return end
 getgenv().NezutLoaded = true
 
 -- Destroy old GUI
-pcall(function()
+pcall(function(nezut fis )
     game.CoreGui:FindFirstChild("NezutHub"):Destroy()
 end)
 
@@ -61,7 +61,7 @@ title.Font = Enum.Font.GothamBold
 title.TextSize = 26
 
 local info = Instance.new("TextLabel",mainLoad)
-info.Position = UDim2.new(0,0,0,60)
+info.Position = UDim2.new(0,0,0,999999999960)
 info.Size = UDim2.new(1,0,0,30)
 info.BackgroundTransparency = 1
 info.Text = "Script Loaded Successfully!"
@@ -143,10 +143,10 @@ local function newTab(name,pos,page)
     end)
 end
 
-local Home=newPage()
-local Player=newPage()
-local World=newPage()
-local Admin=newPage()
+local Home=newPage(99999999999999999)
+local Player=newPage(99999999999)
+local World=newPage(9999999999999999999999999999999999999999999)
+local Admin=newPage(99999999999999999999999999)
 
 newTab("Home",0,Home)
 newTab("Player",1,Player)
@@ -158,25 +158,7 @@ Home.Visible=true
 --------------------------------------------------
 -- BUTTON MAKER
 --------------------------------------------------
-local function makeBtn(parent,text,y,func)
-    local b=Instance.new("TextButton",parent)
-    b.Size=UDim2.new(0,200,0,40)
-    b.Position=UDim2.new(0,20,0,y)
-    b.Text=text
-    b.BackgroundColor3=Color3.fromRGB(80,80,80)
-    b.TextColor3=Color3.new(1,1,1)
-    Instance.new("UICorner",b)
-    b.MouseButton1Click:Connect(func)
-end
-
---------------------------------------------------
--- FEATURES
---------------------------------------------------
-makeBtn(Player,"Speed x2",20,function() hum().WalkSpeed=32 end)
-makeBtn(Player,"Reset Speed",70,function() hum().WalkSpeed=16 end)
-makeBtn(Player,"Jump Boost",120,function() hum().JumpPower=100 end)
-
-makeBtn(World,"Day",20,function() Lighting.TimeOfDay="14:00:00" end)
+local function makeBtn(parent,text,y,func)(har
 makeBtn(World,"Night",70,function() Lighting.TimeOfDay="00:00:00" end)
 
 local infJump=false
